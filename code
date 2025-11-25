@@ -1,0 +1,65 @@
+# Update packages
+yum update -y
+
+# Install Apache
+yum install httpd -y
+systemctl enable httpd
+systemctl start httpd
+
+# Install Nginx
+yum install Nginx -y
+systemctl enable nginx
+systemctl start nginx
+
+# Stop Apache to change port
+systemctl stop httpd
+
+# Change Apache port from 80 to 8080
+nano /etc/httpd/conf/httpd.conf
+change listen 80 to 8080
+change <VirtualHost> to <VirtualHost *:8080>
+
+# Start Apache after port update
+systemctl start httpd
+systemctl status httpd
+
+# Restart Nginx
+systemctl restart nginx
+systemctl status nginx
+cd /var/www/html
+ls
+vi index.html
+
+# Create Apache website
+<html>
+  <head>
+    <title>Apache Website (Port 8080)</title>
+  </head>
+  <body>
+    <h1><center>Apache is Running on Port 8080</center></h1>
+  </body>
+</html>
+
+systemctl restart httpd
+cd
+cd /usr/share/nginx/html
+vi index.html
+
+# Create Nginx website
+<html>
+  <head>
+    <title>Nginx Website</title>
+  </head>
+  <body>
+    <h1><center>Nginx is Running on Port 80</center></h1>
+  </body>
+</html>
+
+
+# Restart services
+sudo systemctl restart httpd
+sudo systemctl restart nginx
+
+Server	Port	URL
+Nginx	80	http://YOUR_PUBLIC_IP
+Apache	8080	http://YOUR_PUBLIC_IP:8080
